@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dorm Duty Roster</title>
+<style>
+:root {
+  --bg: #eef2f7; --card: #ffffff; --ink: #0f172a; --muted: #5b6b82;
+  --line: #dfe6ef; --soft: #f6f8fb; --brand: #1e3a8a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.45;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 20px 44px; }
+.hero {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+  color: #fff; border-radius: 18px; padding: 28px 30px;
+}
+.hero h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.01em; }
+.hero p { margin: 0; color: #dbe6ff; font-size: 0.95rem; }
+.hero .stamp { font-size: 0.8rem; color: #c7d7ff; text-align: right; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.kpi .value { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+.kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+  margin-top: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.panel h2 { margin: 0 0 12px; font-size: 1.02rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 8px; border-bottom: 1px solid var(--soft); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: baseline; }
+.bar { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; min-width: 90px; }
+.bar span { display: block; height: 100%; border-radius: 99px; }
+.month { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; margin-top: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+.month h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.month h2 small { color: var(--muted); font-weight: 400; font-size: 0.8rem; margin-left: 8px; }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.wd { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding: 0 4px 2px; font-weight: 600; }
+.cell {
+  min-height: 88px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 7px;
+  display: flex; flex-direction: column; gap: 5px; background: #fff; min-width: 0;
+}
+.cell.blank { border-color: transparent; background: transparent; }
+.cell.off { background: var(--soft); border-style: dashed; }
+.cell.closed { background: #f8fafc; }
+.cell.done { background: #f4fbf7; }
+.cell.missed { background: #fef6f6; }
+.cell.today { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+.daynum { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 0.88rem; }
+.daynum .wday { font-weight: 400; color: var(--muted); font-size: 0.7rem; }
+.cell.off .daynum, .cell.off .state { color: #94a3b8; }
+.chip {
+  display: inline-block; align-self: flex-start; max-width: 100%; padding: 3px 9px; border-radius: 99px;
+  color: #fff; font-size: 0.77rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chip.closed { background: #94a3b8; font-weight: 500; }
+.state { font-size: 0.68rem; color: var(--muted); margin-top: auto; letter-spacing: 0.03em; }
+.state.done { color: #047857; font-weight: 700; }
+.state.missed { color: #b91c1c; font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 0.78rem; color: var(--muted); }
+.legend span b { color: var(--ink); font-weight: 600; }
+.absences { margin: 0; padding-left: 18px; font-size: 0.9rem; }
+.absences li { margin: 3px 0; }
+footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 22px; }
+@media (max-width: 720px) {
+  .cell { min-height: 70px; padding: 4px 5px; }
+  .chip { font-size: 0.68rem; padding: 2px 6px; }
+  .hero { padding: 22px 20px; }
+}
+@media print {
+  body { background: #fff; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .month, .panel, .kpi { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<div><h1>Dorm Duty Roster</h1><p>15 Dec 2026 - 14 Jan 2027 &middot; 31 calendar days</p></div>
+<div class="stamp">Generated 15 Dec 2026, 23:39</div>
+</header>
+<section class="kpis">
+<div class="kpi"><div class="value">31</div><div class="label">Duties in roster</div></div>
+<div class="kpi"><div class="value">1</div><div class="label">Completed</div></div>
+<div class="kpi"><div class="value">30</div><div class="label">Upcoming</div></div>
+<div class="kpi"><div class="value">0</div><div class="label">Closed days</div></div>
+<div class="kpi"><div class="value">1</div><div class="label">All-time load spread</div></div>
+<div class="kpi"><div class="value">0.024</div><div class="label">All-time Gini</div></div>
+</section>
+<section class="panel">
+<h2>Workload per roommate</h2>
+<table>
+<thead><tr><th>Roommate</th><th class="num">This period</th><th>Share of this period</th><th class="num">Done</th><th class="num">Upcoming</th><th class="num">Away days</th><th class="num">All-time</th><th>Next duty</th></tr></thead><tbody>
+<tr><td><i class="dot" style="background:#2563eb"></i>Chen Yu</td><td class="num">8</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><span style="width:25.8%;background:#2563eb"></span></div><span style="min-width:44px;text-align:right">25.8%</span></div></td><td class="num">1</td><td class="num">7</td><td class="num">3</td><td class="num">8</td><td>20 Dec</td></tr>
+<tr><td><i class="dot" style="background:#0d9488"></i>Li Ran</td><td class="num">8</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><span style="width:25.8%;background:#0d9488"></span></div><span style="min-width:44px;text-align:right">25.8%</span></div></td><td class="num">0</td><td class="num">8</td><td class="num">3</td><td class="num">8</td><td>16 Dec</td></tr>
+<tr><td><i class="dot" style="background:#d97706"></i>Wang Hao</td><td class="num">8</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><span style="width:25.8%;background:#d97706"></span></div><span style="min-width:44px;text-align:right">25.8%</span></div></td><td class="num">0</td><td class="num">8</td><td class="num">3</td><td class="num">8</td><td>17 Dec</td></tr>
+<tr><td><i class="dot" style="background:#c026d3"></i>Zhao Ming</td><td class="num">7</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><span style="width:22.6%;background:#c026d3"></span></div><span style="min-width:44px;text-align:right">22.6%</span></div></td><td class="num">0</td><td class="num">7</td><td class="num">2</td><td class="num">7</td><td>18 Dec</td></tr>
+</tbody></table>
+<div class="legend"><span>Period load spread: <b>1</b></span><span>Period Gini: <b>0.024</b></span><span>All-time Gini: <b>0.024</b></span></div>
+</section>
+<section class="month"><h2>December 2026<small>17 duties</small></h2><div class="grid"><div class="wd">Mon</div><div class="wd">Tue</div><div class="wd">Wed</div><div class="wd">Thu</div><div class="wd">Fri</div><div class="wd">Sat</div><div class="wd">Sun</div><div class="cell blank"></div><div class="cell off"><div class="daynum">1</div></div><div class="cell off"><div class="daynum">2</div></div><div class="cell off"><div class="daynum">3</div></div><div class="cell off"><div class="daynum">4</div></div><div class="cell off"><div class="daynum">5</div></div><div class="cell off"><div class="daynum">6</div></div><div class="cell off"><div class="daynum">7</div></div><div class="cell off"><div class="daynum">8</div></div><div class="cell off"><div class="daynum">9</div></div><div class="cell off"><div class="daynum">10</div></div><div class="cell off"><div class="daynum">11</div></div><div class="cell off"><div class="daynum">12</div></div><div class="cell off"><div class="daynum">13</div></div><div class="cell off"><div class="daynum">14</div></div><div class="cell done today"><div class="daynum">15<span class="wday">Tue</span></div><span class="chip" style="background:#2563eb">Chen Yu</span><div class="state done">done</div></div><div class="cell"><div class="daynum">16<span class="wday">Wed</span></div><span class="chip" style="background:#0d9488">Li Ran</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">17<span class="wday">Thu</span></div><span class="chip" style="background:#d97706">Wang Hao</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">18<span class="wday">Fri</span></div><span class="chip" style="background:#c026d3">Zhao Ming</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">19<span class="wday">Sat</span></div><span class="chip" style="background:#0d9488">Li Ran</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">20<span class="wday">Sun</span></div><span class="chip" style="background:#2563eb">Chen Yu</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">21<span class="wday">Mon</span></div><span class="chip" style="background:#d97706">Wang Hao</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">22<span class="wday">Tue</span></div><span class="chip" style="background:#c026d3">Zhao Ming</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">23<span class="wday">Wed</span></div><span class="chip" style="background:#2563eb">Chen Yu</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">24<span class="wday">Thu</span></div><span class="chip" style="background:#d97706">Wang Hao</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">25<span class="wday">Fri</span></div><span class="chip" style="background:#0d9488">Li Ran</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">26<span class="wday">Sat</span></div><span class="chip" style="background:#c026d3">Zhao Ming</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">27<span class="wday">Sun</span></div><span class="chip" style="background:#2563eb">Chen Yu</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">28<span class="wday">Mon</span></div><span class="chip" style="background:#0d9488">Li Ran</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">29<span class="wday">Tue</span></div><span class="chip" style="background:#d97706">Wang Hao</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">30<span class="wday">Wed</span></div><span class="chip" style="background:#c026d3">Zhao Ming</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">31<span class="wday">Thu</span></div><span class="chip" style="background:#2563eb">Chen Yu</span><div class="state scheduled">scheduled</div></div></div><div class="legend"><span><i class="dot" style="background:#2563eb"></i><b>Chen Yu</b></span><span><i class="dot" style="background:#0d9488"></i><b>Li Ran</b></span><span><i class="dot" style="background:#d97706"></i><b>Wang Hao</b></span><span><i class="dot" style="background:#c026d3"></i><b>Zhao Ming</b></span></div></section>
+<section class="month"><h2>January 2027<small>14 duties</small></h2><div class="grid"><div class="wd">Mon</div><div class="wd">Tue</div><div class="wd">Wed</div><div class="wd">Thu</div><div class="wd">Fri</div><div class="wd">Sat</div><div class="wd">Sun</div><div class="cell blank"></div><div class="cell blank"></div><div class="cell blank"></div><div class="cell blank"></div><div class="cell"><div class="daynum">1<span class="wday">Fri</span></div><span class="chip" style="background:#0d9488">Li Ran</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">2<span class="wday">Sat</span></div><span class="chip" style="background:#c026d3">Zhao Ming</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">3<span class="wday">Sun</span></div><span class="chip" style="background:#d97706">Wang Hao</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">4<span class="wday">Mon</span></div><span class="chip" style="background:#2563eb">Chen Yu</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">5<span class="wday">Tue</span></div><span class="chip" style="background:#c026d3">Zhao Ming</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">6<span class="wday">Wed</span></div><span class="chip" style="background:#0d9488">Li Ran</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">7<span class="wday">Thu</span></div><span class="chip" style="background:#d97706">Wang Hao</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">8<span class="wday">Fri</span></div><span class="chip" style="background:#0d9488">Li Ran</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">9<span class="wday">Sat</span></div><span class="chip" style="background:#d97706">Wang Hao</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">10<span class="wday">Sun</span></div><span class="chip" style="background:#c026d3">Zhao Ming</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">11<span class="wday">Mon</span></div><span class="chip" style="background:#2563eb">Chen Yu</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">12<span class="wday">Tue</span></div><span class="chip" style="background:#0d9488">Li Ran</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">13<span class="wday">Wed</span></div><span class="chip" style="background:#2563eb">Chen Yu</span><div class="state scheduled">scheduled</div></div><div class="cell"><div class="daynum">14<span class="wday">Thu</span></div><span class="chip" style="background:#d97706">Wang Hao</span><div class="state scheduled">scheduled</div></div><div class="cell off"><div class="daynum">15</div></div><div class="cell off"><div class="daynum">16</div></div><div class="cell off"><div class="daynum">17</div></div><div class="cell off"><div class="daynum">18</div></div><div class="cell off"><div class="daynum">19</div></div><div class="cell off"><div class="daynum">20</div></div><div class="cell off"><div class="daynum">21</div></div><div class="cell off"><div class="daynum">22</div></div><div class="cell off"><div class="daynum">23</div></div><div class="cell off"><div class="daynum">24</div></div><div class="cell off"><div class="daynum">25</div></div><div class="cell off"><div class="daynum">26</div></div><div class="cell off"><div class="daynum">27</div></div><div class="cell off"><div class="daynum">28</div></div><div class="cell off"><div class="daynum">29</div></div><div class="cell off"><div class="daynum">30</div></div><div class="cell off"><div class="daynum">31</div></div></div><div class="legend"><span><i class="dot" style="background:#2563eb"></i><b>Chen Yu</b></span><span><i class="dot" style="background:#0d9488"></i><b>Li Ran</b></span><span><i class="dot" style="background:#d97706"></i><b>Wang Hao</b></span><span><i class="dot" style="background:#c026d3"></i><b>Zhao Ming</b></span></div></section>
+<section class="panel">
+<h2>Absences affecting this period</h2>
+<ul class="absences">
+<li><b>Li Ran</b>: 20 Dec 2026 to 22 Dec 2026 (home, 3 day(s)) &mdash; Weekend at home</li>
+<li><b>Wang Hao</b>: 31 Dec 2026 to 02 Jan 2027 (home, 3 day(s)) &mdash; New Year at home</li>
+<li><b>Zhao Ming</b>: 06 Jan 2027 to 07 Jan 2027 (sick, 2 day(s)) &mdash; Flu</li>
+<li><b>Chen Yu</b>: 08 Jan 2027 to 10 Jan 2027 (home, 3 day(s)) &mdash; Going home</li>
+</ul>
+</section>
+<footer>Generated by Dorm Duty Scheduler &middot; static export, no network required</footer>
+</div>
+</body>
+</html>

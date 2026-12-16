@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "mode": "equal",
+  "next_absence_id": 5,
+  "members": [
+    "Chen Yu",
+    "Li Ran",
+    "Wang Hao",
+    "Zhao Ming"
+  ],
+  "absences": [
+    {
+      "id": 1,
+      "member": "Li Ran",
+      "start": "2026-12-20",
+      "end": "2026-12-22",
+      "reason": "home",
+      "note": "Weekend at home"
+    },
+    {
+      "id": 2,
+      "member": "Wang Hao",
+      "start": "2026-12-31",
+      "end": "2027-01-02",
+      "reason": "home",
+      "note": "New Year at home"
+    },
+    {
+      "id": 3,
+      "member": "Zhao Ming",
+      "start": "2027-01-06",
+      "end": "2027-01-07",
+      "reason": "sick",
+      "note": "Flu"
+    },
+    {
+      "id": 4,
+      "member": "Chen Yu",
+      "start": "2027-01-08",
+      "end": "2027-01-10",
+      "reason": "home",
+      "note": "Going home"
+    }
+  ],
+  "assignments": {
+    "2026-12-15": {
+      "member": "Chen Yu",
+      "status": "done",
+      "completed_at": "2026-12-15T23:39:19"
+    },
+    "2026-12-16": {
+      "member": "Li Ran",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-17": {
+      "member": "Wang Hao",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-18": {
+      "member": "Zhao Ming",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-19": {
+      "member": "Li Ran",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-20": {
+      "member": "Chen Yu",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-21": {
+      "member": "Wang Hao",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-22": {
+      "member": "Zhao Ming",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-23": {
+      "member": "Chen Yu",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-24": {
+      "member": "Wang Hao",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-25": {
+      "member": "Li Ran",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-26": {
+      "member": "Zhao Ming",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-27": {
+      "member": "Chen Yu",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-28": {
+      "member": "Li Ran",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-29": {
+      "member": "Wang Hao",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-30": {
+      "member": "Zhao Ming",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2026-12-31": {
+      "member": "Chen Yu",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-01": {
+      "member": "Li Ran",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-02": {
+      "member": "Zhao Ming",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-03": {
+      "member": "Wang Hao",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-04": {
+      "member": "Chen Yu",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-05": {
+      "member": "Zhao Ming",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-06": {
+      "member": "Li Ran",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-07": {
+      "member": "Wang Hao",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-08": {
+      "member": "Li Ran",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-09": {
+      "member": "Wang Hao",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-10": {
+      "member": "Zhao Ming",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-11": {
+      "member": "Chen Yu",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-12": {
+      "member": "Li Ran",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-13": {
+      "member": "Chen Yu",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    "2027-01-14": {
+      "member": "Wang Hao",
+      "status": "scheduled",
+      "completed_at": null
+    }
+  }
+}
